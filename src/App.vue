@@ -1,7 +1,4 @@
 <template>
-  <div class="deprecated-header">
-    <p>⚠️ This legacy Web UI is <b>DEPRECATED</b> and no longer maintained. Please use the <a href="https://github.com/openshock/frontend" target="_blank">new Frontend</a>.</p>
-  </div>
   <div v-if="dev" class="dev-header">
     <p>This is the OpenShock <b>DEVELOPMENT</b> environment. <u>No data is saved</u>, and regularly overwritten by production data</p>
   </div>

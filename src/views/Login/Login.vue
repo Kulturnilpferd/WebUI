@@ -81,10 +81,11 @@ export default {
       try {
         const res = await axios({
           method: 'POST',
-          url: config.apiUrl + '1/account/login',
+          url: config.apiUrl + '2/account/login',
           data: {
-            email: this.username,
-            password: this.password
+              usernameOrEmail: this.username,
+              password: this.password,
+              turnstileResponse: ""
           }
         });
 
