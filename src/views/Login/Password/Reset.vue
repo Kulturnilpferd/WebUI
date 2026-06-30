@@ -67,9 +67,10 @@ export default {
       try {
         const res = await axios({
           method: 'POST',
-          url: config.apiUrl + '1/account/reset',
+          url: config.apiUrl + '2/account/password-reset',
           data: {
-            email: this.email
+              email: this.email,
+              turnstileResponse: ""
           }
         });
         this.successful = true;

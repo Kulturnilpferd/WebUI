@@ -78,10 +78,10 @@ export default {
   methods: {
     async checkForRecovery() {
       try {
-        await axios({
-          method: 'HEAD',
-          url: this.recoveryUrl
-        });
+      await axios({
+          method: 'GET',
+          url: config.apiUrl + '1/account/password-reset/' + this.uuid + '/' + this.secret
+      });
         this.ticket.found = true;
       } catch (err) {
         toastr.error(err);
@@ -116,7 +116,12 @@ export default {
       return SanityChecks.checkPassword(this.password);
     },
     recoveryUrl() {
-      return config.apiUrl + '1/account/recover/' + this.uuid + "/" + this.secret;
+      return config.apiUrl +
+      '1/account/password-reset/' +
+      this.uuid +
+      '/' +
+      this.secret +
+      '/complete';
     }
   }
 }
